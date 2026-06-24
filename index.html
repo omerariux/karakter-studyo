@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karakter Stüdyosu & İllüstrasyon Oluşturucu (Xiaohei Style)</title>
+  <meta name="description" content="Kendi karakterlerinizi tanımlayarak Türkçe ve İngilizce dillerinde, minimal ve el yapımı Xiaohei tarzında konsept illüstrasyonlar için yapay zeka promptları derleyin.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  
+  <!-- Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-section">
+      <h1 id="ui-title">Karakter Stüdyosu & Metot Görselleştirici</h1>
+      <p id="ui-subtitle">Yaratıcı hand-drawn illüstrasyonlar tasarlayın ve AI promptları derleyin</p>
+    </div>
+    <div class="lang-selector">
+      <button id="lang-tr" class="btn-lang active" aria-label="Türkçe Arayüz">TR</button>
+      <button id="lang-en" class="btn-lang" aria-label="English Interface">EN</button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main>
+    
+    <!-- Left Panel: Character Studio -->
+    <section class="section-card" id="studio-panel" aria-labelledby="ui-char-studio">
+      <h2 class="section-title" id="ui-char-studio">
+        Karakter Stüdyosu
+        <button id="btn-add-char" class="btn-add">+ Yeni Karakter</button>
+      </h2>
+
+      <!-- Character Creation / Editing Form -->
+      <div id="character-form-container" class="character-form-container">
+        <h3 id="form-title" style="margin-bottom: 16px; font-weight: 700;">Yeni Karakter Ekle</h3>
+        <form id="character-form">
+          <div class="form-group">
+            <label for="char-name">Karakter Adı</label>
+            <input type="text" id="char-name" class="form-control" required placeholder="Karakter Adı...">
+          </div>
+          <div class="form-group">
+            <label for="char-desc">Kısa Açıklama</label>
+            <input type="text" id="char-desc" class="form-control" required placeholder="Örn: Teknik ve analiz işleri için çalışkan robot...">
+          </div>
+          <div class="form-group">
+            <label for="char-dna">Karakter Prompt DNA (Görsel Özellikleri)</label>
+            <textarea id="char-dna" class="form-control" required placeholder="A small boxy robot with one lens eye and thin legs..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="btn-form-cancel" class="btn-cancel">İptal</button>
+            <button type="submit" id="btn-form-save" class="btn-submit">Kaydet</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Characters Grid -->
+      <div class="character-list" id="character-list-container">
+        <!-- Javascript will populate this -->
+      </div>
+    </section>
+
+    <!-- Right Panel: Metaphor Composer & Prompt Compiler -->
+    <section class="section-card" id="composer-panel" aria-labelledby="ui-composer-title">
+      <h2 class="section-title" id="ui-composer-title">İllüstrasyon Oluşturucu</h2>
+      
+      <div class="composer-section">
+        <!-- Concept Input -->
+        <div class="form-group">
+          <label for="concept-input">İllüstrasyon Konsepti / Fikri</label>
+          <textarea id="concept-input" class="form-control" style="min-height: 100px;" placeholder="Örn: Başarı düz bir çizgi değildir, bir deneme yanılma döngüsüdür..."></textarea>
+        </div>
+
+        <!-- Character Choice (Visual Picker) -->
+        <div class="form-group">
+          <label for="char-select">Karakter Seçin</label>
+          <input type="hidden" id="char-select">
+          <div class="char-picker-container" id="char-picker-container">
+            <!-- Visual character thumbnails will be rendered here -->
+          </div>
+        </div>
+
+        <div class="composer-selects">
+          <!-- Prompt Output Language -->
+          <div class="form-group">
+            <label for="prompt-lang-select">İllüstrasyon Dili</label>
+            <select id="prompt-lang-select" class="form-control">
+              <option value="tr" selected>Türkçe (Turkish Annotations)</option>
+              <option value="en">English (English Annotations)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="composer-selects">
+          <!-- Layout Type -->
+          <div class="form-group">
+            <label for="layout-select">Düzen / Yapı Tipi</label>
+            <select id="layout-select" class="form-control">
+              <option value="Workflow / Process Flow" selected>Workflow / Süreç Akışı</option>
+              <option value="Concept Metaphor / Absurd Metaphor">Concept Metaphor / Kavramsal İllüstrasyon</option>
+              <option value="System Details / Sub-components">System Details / Sistem Parçaları</option>
+              <option value="Before vs After / Comparison">Before vs After / Karşılaştırma</option>
+              <option value="Character State / Emotions">Character State / Karakter Ruh Hali</option>
+              <option value="Methodology Layers / Scaffolding">Methodology Layers / Katmanlı Yapı</option>
+              <option value="Map Route / Curved Path">Map Route / Yol Haritası</option>
+              <option value="Comic strip panel series">Comic Strip / Karikatür Serisi</option>
+            </select>
+          </div>
+
+          <!-- Accent Color Choice -->
+          <div class="form-group">
+            <label for="accent-select">Vurgu Rengi</label>
+            <select id="accent-select" class="form-control">
+              <option value="all" selected>Karışık (Orange: Yollar, Red: Uyarılar, Blue: Bulutlar)</option>
+              <option value="orange">Orange (Yalnızca Turuncu Akışlar / Yollar)</option>
+              <option value="red">Red (Yalnızca Kırmızı Hatalar / Dikkat Çekici Noktalar)</option>
+              <option value="blue">Blue (Yalnızca Mavi Düşünceler / Sistem Durumları)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Handwritten labels input -->
+        <div class="form-group">
+          <label for="labels-input">Etiketler (Virgülle Ayırın)</label>
+          <input type="text" id="labels-input" class="form-control" placeholder="Örn: Başlangıç, Deneme, Hata, Başarı">
+        </div>
+
+        <!-- Action Compile Button -->
+        <button id="btn-compile" class="btn-submit" style="width: 100%; padding: 14px; font-size: 0.95rem; font-weight: 700; background-color: var(--primary); border-color: var(--primary);">
+          Görsel Promptunu Derle & Kopyala
+        </button>
+
+        <!-- Prompt Output -->
+        <div class="prompt-output-box">
+          <div class="prompt-output-header">
+            <span class="prompt-output-title" id="ui-prompt-title">Derlenmiş Görsel Model Promptu (DALL-E 3 / Imagen)</span>
+            <button id="btn-copy-prompt" class="btn-copy" aria-label="Promptu Kopyala">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>Kopyala</span>
+            </button>
+          </div>
+          <pre class="prompt-code"><code id="prompt-preview">Derleniyor...</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Showcase -->
+    <section class="gallery-section-container" id="gallery-panel" aria-labelledby="ui-gallery-title">
+      <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 16px; margin-bottom: 24px;">
+        <h2 id="ui-gallery-title" style="font-size: 1.75rem; font-weight: 700; color: var(--text);">İlham Galerisi (Showcase)</h2>
+        <p id="ui-gallery-subtitle" style="font-size: 0.95rem; color: #6B7280; font-style: italic;">Farklı karakterler ve TR/EN dillerinde önceden üretilmiş örnekler</p>
+      </div>
+      
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Javascript will populate this -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Overlay -->
+  <div id="modal-overlay" class="modal-overlay" aria-modal="true" role="dialog">
+    <div class="modal-container">
+      <button id="btn-modal-close" class="btn-close" aria-label="Kapat">&times;</button>
+      <div class="modal-img-wrapper">
+        <img id="modal-img-el" src="" alt="" class="modal-img">
+      </div>
+      <div class="modal-body">
+        <div class="modal-header-section">
+          <div>
+            <h3 id="modal-concept-el" class="modal-concept-title">Konsept</h3>
+            <div id="modal-meta-el" class="modal-meta-row">
+              <!-- Javascript will populate this -->
+            </div>
+          </div>
+          <button id="btn-modal-copy" class="btn-submit" style="display:flex; align-items:center; gap:8px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>Prompt Kopyala</span>
+          </button>
+        </div>
+        
+        <div class="form-group">
+          <label style="font-family:var(--font-mono); font-size:0.75rem; font-weight:600; text-transform:uppercase; color:#374151; margin-bottom:8px; display:block;">DALL-E 3 / Imagen Generation Prompt</label>
+          <pre style="background-color:var(--bg-light); border:1px solid var(--border-color); border-radius:var(--rounded-md); padding:16px; font-family:var(--font-mono); font-size:0.85rem; white-space:pre-wrap; color:#374151; max-height:200px; overflow-y:auto;"><code id="modal-prompt-code">...</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast-msg">Kopyalandı!</div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    Custom Xiaohei Style Illustration Studio • Design Refined System (Playfair & JetBrains Mono)
+  </footer>
+
+  <!-- Script -->
+  <script src="app.js"></script>
+</body>
+</html>
